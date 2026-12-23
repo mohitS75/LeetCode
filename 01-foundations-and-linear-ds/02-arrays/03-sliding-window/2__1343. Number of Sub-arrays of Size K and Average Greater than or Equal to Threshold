@@ -1,0 +1,35 @@
+// TC: O(n) | SC: O(1)
+class Solution {
+    public int numOfSubarrays(int[] arr, int k, int threshold) {
+        int left = 0; // start of the window
+        int currSum = 0; // sum of current window
+        int count = 0; // subarrays with average >= threshold
+
+        // Sum of the first k elements
+        for (int i = 0; i < k; i++) {
+            currSum += arr[i];
+        }
+
+        // Check first window (integer division matches >= threshold here)
+        if (currSum / k >= threshold) {
+            count++;
+        }
+
+        // Slide the window: add next element on right, drop one from left
+        for (int right = k; right < arr.length; right++) {
+            currSum += arr[right];
+
+            if (right - left + 1 > k) { // window got too big
+                currSum -= arr[left];
+                left++;
+            }
+
+            // Check current window of size k
+            if (currSum / k >= threshold) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}
