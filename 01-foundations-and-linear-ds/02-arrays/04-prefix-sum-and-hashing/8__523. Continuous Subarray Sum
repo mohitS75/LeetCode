@@ -1,0 +1,27 @@
+// TC: O(n) | SC: O(min(n, k))
+class Solution {
+    public boolean checkSubarraySum(int[] nums, int k) {
+        HashMap<Integer, Integer> firstInd = new HashMap<>(); // remainder -> earliest index
+        firstInd.put(0, -1); // base case: sum divisible by k starting from index 0
+
+        long currSum = 0; // long prevents overflow on large prefix sums
+        for (int i = 0; i < nums.length; i++) {
+            currSum += nums[i];
+
+            // Normalize remainder into [0, k - 1]
+            int currRem = (int) (((currSum % k) + k) % k);
+
+            if (firstInd.containsKey(currRem)) {
+                // Subarray length is i - firstInd.get(currRem); must be >= 2
+                if (i - firstInd.get(currRem) > 1) {
+                    return true;
+                }
+            } else {
+                // Keep earliest index so subarray length is maximized
+                firstInd.put(currRem, i);
+            }
+        }
+
+        return false;
+    }
+}
