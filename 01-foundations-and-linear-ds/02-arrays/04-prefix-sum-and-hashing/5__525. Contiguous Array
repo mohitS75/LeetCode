@@ -1,0 +1,82 @@
+// TC: O(n) | SC: O(n)
+class Solution {
+    public int findMaxLength(int[] nums) {
+        HashMap<Integer, Integer> firstSeen = new HashMap<>(); // prefix sum -> earliest index
+        firstSeen.put(0, -1); // base case: sum 0 before array starts (handles full-length balance)
+
+        int sum = 0; // running prefix sum (treating 0 as -1, 1 as +1)
+        int num = 1; // mapped value for current element
+        int maxLen = 0; // longest balanced subarray so far
+
+        for (int i = 0; i < nums.length; i++) {
+            // Equal 0s and 1s cancel out to 0 if 0 is mapped to -1
+            num = (nums[i] == 0) ? -1 : 1;
+            sum += num;
+
+            if (firstSeen.containsKey(sum)) {
+                // Subarray between firstSeen.get(sum) + 1 and i has net sum 0
+                int currLen = i - firstSeen.get(sum);
+                maxLen = Math.max(currLen, maxLen);
+            } else {
+                // Keep earliest index so the subarray length is maximized
+                firstSeen.put(sum, i);
+            }
+        }
+
+        return maxLen;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+class Solution {
+    public int findMaxLength(int[] nums) {
+        HashMap<Integer, Integer> zeros= new HashMap<>();
+        HashMap<Integer, Integer> ones= new HashMap<>();
+        int currSum= 0;
+        int maxLen=0;
+        for(int i=0; i<nums.length; i++){
+            if(nums[i]==0){
+                nums[i]= -1;
+            }
+        }
+
+        for(int i=0; i<nums.length; i++){
+            if(nums[i]==-1){
+                currSum+= nums[i];
+                zeros.put(currSum, i);
+                if(ones.containsKey(currSum+1)){
+                    int currLen= Math.abs(ones.get(currSum+1)- zeros.get(currSum))+1;
+                    maxLen= Math.max(currLen, maxLen);
+                }
+            }
+            if(nums[i]==1){
+                currSum+= nums[i];
+                ones.put(currSum, i);
+                if(zeros.containsKey(currSum-1)){
+                    int currLen= Math.abs(zeros.get(currSum-1)- ones.get(currSum))+1;
+                    maxLen= Math.max(currLen, maxLen);
+                }
+            }
+        }
+        return maxLen;
+
+        
+    }
+}*/
