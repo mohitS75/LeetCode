@@ -1,0 +1,26 @@
+// TC: O(n) | SC: O(k)
+class Solution {
+    public int subarraysDivByK(int[] nums, int k) {
+        HashMap<Integer, Integer> remainders = new HashMap<>(); // remainder -> frequency
+        remainders.put(0, 1); // base case: prefix sum already divisible by k
+
+        int count = 0; // valid subarrays count
+        int sum = 0; // running prefix sum
+
+        for (int num : nums) {
+            sum += num;
+
+            // Normalize negative remainders into [0, k - 1]
+            int rem = ((sum % k) + k) % k;
+
+            // Matching prior remainders mean the subarray between them is divisible by k
+            if (remainders.containsKey(rem)) {
+                count += remainders.get(rem);
+            }
+
+            remainders.put(rem, remainders.getOrDefault(rem, 0) + 1);
+        }
+
+        return count;
+    }
+}
