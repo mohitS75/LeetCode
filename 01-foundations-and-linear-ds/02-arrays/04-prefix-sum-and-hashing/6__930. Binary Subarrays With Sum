@@ -1,0 +1,25 @@
+// TC: O(n) | SC: O(n)
+class Solution {
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        HashMap<Integer, Integer> sum = new HashMap<>(); // prefix sum -> frequency
+        sum.put(0, 1); // base case: subarray starting at index 0 with sum == goal
+
+        int currSum = 0; // running prefix sum
+        int count = 0; // subarrays with sum == goal
+
+        for (int i = 0; i < nums.length; i++) {
+            currSum += nums[i];
+
+            // Need an earlier prefix sum x such that currSum - x == goal
+            int x = currSum - goal;
+            if (sum.containsKey(x)) {
+                count += sum.get(x);
+            }
+
+            // Record current prefix sum for future subarrays
+            sum.put(currSum, sum.getOrDefault(currSum, 0) + 1);
+        }
+
+        return count;
+    }
+}
