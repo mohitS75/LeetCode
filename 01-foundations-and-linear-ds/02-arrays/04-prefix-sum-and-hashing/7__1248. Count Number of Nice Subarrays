@@ -1,0 +1,28 @@
+// TC: O(n) | SC: O(n)
+class Solution {
+    public int numberOfSubarrays(int[] nums, int k) {
+        HashMap<Integer, Integer> sum = new HashMap<>(); // odd-count prefix sum -> frequency
+        sum.put(0, 1); // base case: subarray starting at index 0 with exactly k odd numbers
+
+        int currSum = 0; // running count of odd numbers seen so far
+        int count = 0; // subarrays with exactly k odd numbers
+        int num = 0; // binary mapping: 0 for even, 1 for odd
+
+        for (int i = 0; i < nums.length; i++) {
+            // Convert problem into "count subarrays with sum == k"
+            num = (nums[i] % 2 == 0) ? 0 : 1;
+            currSum += num;
+
+            // Need an earlier odd-count x such that currSum - x == k
+            int x = currSum - k;
+            if (sum.containsKey(x)) {
+                count += sum.get(x);
+            }
+
+            // Record current odd-count for future subarrays
+            sum.put(currSum, sum.getOrDefault(currSum, 0) + 1);
+        }
+
+        return count;
+    }
+}
