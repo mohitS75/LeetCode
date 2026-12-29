@@ -1,0 +1,38 @@
+// TC: O(n) | SC: O(1)
+class Solution {
+    public int maxSubarraySumCircular(int[] nums) {
+        int maxSum = Integer.MIN_VALUE; // best normal (non-wrapping) subarray sum
+        int minSum = Integer.MAX_VALUE; // worst subarray sum (for wrapping case)
+        int currSum = 0; // Kadane's running sum for max
+        int currNegSum = 0; // Kadane's running sum for min
+        int totalSum = 0; // sum of entire array
+
+        // Step 1: Total sum + best non-wrapping subarray (Kadane's max)
+        for (int i = 0; i < nums.length; i++) {
+            totalSum += nums[i];
+            currSum += nums[i];
+            maxSum = Math.max(currSum, maxSum);
+            if (currSum < 0) {
+                currSum = 0; // drop negative prefix
+            }
+        }
+
+        // Edge case: all numbers are negative, so wrapping would leave an empty subarray
+        if (maxSum < 0) {
+            return maxSum;
+        }
+
+        // Step 2: Worst subarray (Kadane's min)
+        for (int i = 0; i < nums.length; i++) {
+            currNegSum += nums[i];
+            minSum = Math.min(currNegSum, minSum);
+            if (currNegSum > 0) {
+                currNegSum = 0; // drop positive prefix so min stays as low as possible
+            }
+        }
+
+        // Step 3: Max of normal subarray vs circular wrap (totalSum - minSum)
+        maxSum = Math.max(totalSum - minSum, maxSum);
+        return maxSum;
+    }
+}
