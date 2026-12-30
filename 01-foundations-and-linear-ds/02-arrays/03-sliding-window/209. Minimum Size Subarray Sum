@@ -1,0 +1,27 @@
+// TC: O(n) | SC: O(1)
+class Solution {
+    public int minSubArrayLen(int target, int[] nums) {
+        int currSum = 0; // running sum of current window
+        int left = 0; // left edge of variable-size sliding window
+        int ans = Integer.MAX_VALUE; // shortest valid subarray length so far
+
+        // Expand window to the right
+        for (int right = 0; right < nums.length; right++) {
+            currSum += nums[right];
+
+            // Shrink from the left while valid to find the shortest subarray
+            while (currSum >= target) {
+                ans = Math.min(ans, right - left + 1);
+                currSum -= nums[left];
+                left++;
+            }
+        }
+
+        // No subarray reached target
+        if (ans == Integer.MAX_VALUE) {
+            return 0;
+        } else {
+            return ans;
+        }
+    }
+}
