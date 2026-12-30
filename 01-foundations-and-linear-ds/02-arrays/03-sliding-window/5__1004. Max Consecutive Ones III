@@ -1,0 +1,33 @@
+// TC: O(n) | SC: O(1)
+class Solution {
+    public int longestOnes(int[] nums, int k) {
+        int maxCount = 0; // longest subarray with at most k zeros flipped
+        int left = 0; // left edge of sliding window
+
+        for (int right = 0; right < nums.length; right++) {
+            int temp = nums[right];
+
+            if (temp == 0) {
+                if (k > 0) {
+                    k--; // use one flip budget on this zero
+                } else {
+                    // No flips left: move left past a zero to free up a flip
+                    while (k <= 0) {
+                        if (nums[left] == 0) {
+                            k++;
+                            left++;
+                        } else {
+                            left++;
+                        }
+                    }
+                    k--; // spend the freed flip on nums[right]
+                }
+            }
+
+            // Update best valid window length
+            maxCount = Math.max(maxCount, right - left + 1);
+        }
+
+        return maxCount;
+    }
+}
