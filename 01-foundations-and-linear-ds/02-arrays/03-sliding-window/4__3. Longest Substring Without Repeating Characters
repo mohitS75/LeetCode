@@ -1,0 +1,26 @@
+// TC: O(n) | SC: O(min(n, charset))
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int left = 0; // left edge of sliding window
+        int maxCount = 0; // longest substring without repeating chars
+        int currCount = 0; // unused
+        HashSet<Character> check = new HashSet<>(); // characters currently inside the window
+
+        for (int right = 0; right < s.length(); right++) {
+            char temp = s.charAt(right);
+
+            // Shrink from left until duplicate is evicted (window becomes valid again)
+            while (check.contains(temp)) {
+                check.remove(s.charAt(left));
+                left++;
+            }
+
+            check.add(temp); // include current char in window
+
+            // Update longest valid window length
+            maxCount = Math.max(maxCount, right - left + 1);
+        }
+
+        return maxCount;
+    }
+}
