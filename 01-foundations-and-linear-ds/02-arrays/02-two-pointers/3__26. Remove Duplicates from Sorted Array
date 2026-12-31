@@ -1,0 +1,20 @@
+// TC: O(n) | SC: O(1)
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int i = 1; // fast pointer scanning ahead for new unique values
+        int j = 0; // slow pointer marking the end of the unique prefix
+
+        // Because the array is sorted, duplicates are always adjacent
+        while (i < nums.length) {
+            if (nums[i] == nums[j]) {
+                i++; // skip duplicate
+            } else {
+                j++; // expand unique prefix
+                nums[j] = nums[i]; // place the new unique element in-place
+                i++;
+            }
+        }
+
+        return j + 1; // length of unique prefix (0-based index + 1)
+    }
+}
