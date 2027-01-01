@@ -1,0 +1,23 @@
+// TC: O(n) | SC: O(1)
+class Solution {
+    public int[] twoSum(int[] numbers, int target) {
+        int i = 0; // left pointer (smallest)
+        int j = numbers.length - 1; // right pointer (largest)
+        int ans[] = new int[2]; // 1-based indices of the pair
+
+        // Sorted array lets us move pointers inward based on sum vs target
+        while (i < j) {
+            if (numbers[i] + numbers[j] == target) {
+                ans[0] = i + 1; // convert 0-based to 1-based
+                ans[1] = j + 1;
+                break;
+            } else if (numbers[i] + numbers[j] > target) {
+                j--; // sum too big, decrease right side
+            } else {
+                i++; // sum too small, increase left side
+            }
+        }
+
+        return ans;
+    }
+}
